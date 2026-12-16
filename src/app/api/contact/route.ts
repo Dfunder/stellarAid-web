@@ -37,9 +37,10 @@ export async function POST(request: Request) {
 
   const rate = checkContactRateLimit(getClientKey(request));
   if (!rate.allowed) {
+    const retryAfter = Math.max(1, Math.ceil((rate.resetAt - Date.now()) / 1000));
     return NextResponse.json(
       { error: "Too many requests. Please try again later." },
-      { status: 429 },
+      { status: 429, headers: { "Retry-After": String(retryAfter) } },
     );
   }
 

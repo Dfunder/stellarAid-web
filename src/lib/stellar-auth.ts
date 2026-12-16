@@ -3,16 +3,20 @@ export type StellarAuthSequence = {
   sequenceNumber: string;
 };
 
-const rejectedFields = ["nonce", "challenge", "fallback"] as const;
+const allowedFields = ["publicKey", "sequenceNumber"] as const;
+const replayFields = ["nonce", "challenge", "fallback"] as const;
 
-type RejectedField = (typeof rejectedFields)[number];
-
-function findRejectedField(auth: object): RejectedField | undefined {
-  for (const key of Object.keys(auth)) {
-    const normalized = key.toLowerCase() as RejectedField;
-    if (rejectedFields.includes(normalized)) return normalized;
+function findUnexpectedField(auth: object): string | undefined {
+  const keys = new Set<string>(Object.keys(auth));
+  for (const field of replayFields) {
+    if (field in auth) keys.add(field);
   }
-  return rejectedFields.find((field) => field in auth);
+  for (const key of keys) {
+    if (!(allowedFields as readonly string[]).includes(key.toLowerCase())) {
+      return key;
+    }
+  }
+  return undefined;
 }
 
 export function requireSequenceAuth(
@@ -22,10 +26,10 @@ export function requireSequenceAuth(
     throw new Error("A Stellar authentication object is required.");
   }
 
-  const rejectedField = findRejectedField(auth);
-  if (rejectedField) {
+  const unexpectedField = findUnexpectedField(auth);
+  if (unexpectedField) {
     throw new Error(
-      `Client-supplied ${rejectedField} is not accepted for replay protection.`,
+      `Unexpected authentication field "${unexpectedField}". Only a public key and an on-chain sequence number are accepted for replay protection.`,
     );
   }
   if (typeof auth.publicKey !== "string" || auth.publicKey.trim().length === 0) {

@@ -1,6 +1,7 @@
 "use client";
 
-import { type KeyboardEvent, type ReactNode, useRef, useState } from "react";
+import { type KeyboardEvent, type ReactNode, useRef } from "react";
+import { useFocusManagement } from "../hooks/useFocusManagement";
 
 export type PortfolioGridItem = {
   id: string;
@@ -14,12 +15,11 @@ const interactiveSelector =
 
 export function PortfolioGrid({ items }: { items: PortfolioGridItem[] }) {
   const itemRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const tabbableIndex = Math.min(activeIndex, Math.max(0, items.length - 1));
+  const { activeIndex, tabbableIndex, moveTo } = useFocusManagement(items.length);
 
   const focusItem = (index: number) => {
     if (index < 0 || index >= items.length) return;
-    setActiveIndex(index);
+    moveTo(index);
     itemRefs.current[index]?.focus();
   };
 
@@ -67,7 +67,7 @@ export function PortfolioGrid({ items }: { items: PortfolioGridItem[] }) {
             tabIndex={index === tabbableIndex ? 0 : -1}
             aria-label={item.label}
             aria-roledescription="portfolio item"
-            onFocus={() => setActiveIndex(index)}
+            onFocus={() => moveTo(index)}
             onKeyDown={(event) => moveFocus(event, index)}
             className="rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-foreground"
           >
