@@ -44,6 +44,10 @@ function readSystemTheme(): "light" | "dark" {
   return getMediaQuery()?.matches ? "dark" : "light";
 }
 
+function resolveTheme(next: Theme): "light" | "dark" {
+  return next === "system" ? readSystemTheme() : next;
+}
+
 function persistTheme(next: Theme): void {
   try {
     localStorage.setItem(THEME_STORAGE_KEY, next);
@@ -68,6 +72,7 @@ export function useTheme() {
   const setTheme = useCallback((next: Theme) => {
     if (typeof window === "undefined") return;
     persistTheme(next);
+    document.documentElement.dataset.theme = resolveTheme(next);
     window.dispatchEvent(new Event("storage"));
   }, []);
 
