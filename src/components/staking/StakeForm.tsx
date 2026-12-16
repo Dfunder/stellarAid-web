@@ -20,7 +20,7 @@ export function StakeForm({
 }: StakeFormProps) {
   const [amount, setAmount] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const { availableBalance, error: balanceError, refresh } =
+  const { availableBalance, error: balanceError, isLoading, refresh } =
     useStellarBalance(account, fetchBalance);
   const { isSubmitting, submit } = useFormSubmission();
 
@@ -32,9 +32,10 @@ export function StakeForm({
     event.preventDefault();
     setError(null);
     await submit(async () => {
+      const freshBalance = await refresh();
       const result = validateAmountAgainstBalance(
         amount,
-        availableBalance ?? "",
+        freshBalance ?? availableBalance ?? "",
         "stake",
         assetCode,
       );
@@ -62,7 +63,7 @@ export function StakeForm({
         className="rounded border px-3 py-2"
       />
       {availableBalance !== null ? (
-        <p className="text-sm text-foreground/70">
+        <p aria-busy={isLoading} className="text-sm text-foreground/70">
           Available: {availableBalance} {assetCode}
         </p>
       ) : null}
@@ -78,8 +79,8 @@ export function StakeForm({
       ) : null}
       <button
         type="submit"
-        disabled={isSubmitting}
-        aria-busy={isSubmitting}
+        disabled={isSubmitting || isLoading || availableBalance === null}
+        aria-busy={isSubmitting || isLoading}
         className="self-start rounded border px-4 py-2 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isSubmitting ? "Staking..." : "Stake"}

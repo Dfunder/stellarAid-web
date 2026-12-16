@@ -20,7 +20,7 @@ export function ThemeToggle() {
         id="theme-toggle"
         value={theme}
         onChange={(event) => setTheme(event.target.value as Theme)}
-        className="rounded border border-foreground/20 bg-background px-2 py-1 text-sm text-foreground"
+        className="rounded border border-foreground/20 bg-background px-2 py-1 text-sm text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>
