@@ -14,7 +14,7 @@ The hook `useWalletAuth` delegates to this function and does not add any other r
 
 ## Rejected shapes
 
-The validator performs a runtime check, not just a TypeScript check. Objects containing `nonce`, `challenge`, or `fallback` fields (case-insensitive, including inherited fields) are rejected even when they also contain a sequence number. Missing, non-string, or non-decimal sequence numbers are rejected as well.
+The validator performs a runtime check, not just a TypeScript check. It uses a strict allowlist: only `publicKey` and `sequenceNumber` are accepted. Objects containing `nonce`, `challenge`, or `fallback` fields (case-insensitive, including inherited fields) are rejected even when they also contain a sequence number, and so is any other unexpected field. Missing, non-string, or non-decimal sequence numbers are rejected as well.
 
 Client-generated nonces are not accepted because the client can supply a fresh nonce for a replayed request. Reading the sequence number from the account prevents that regression.
 

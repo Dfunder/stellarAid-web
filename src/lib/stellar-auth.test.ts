@@ -51,4 +51,14 @@ describe("requireSequenceAuth", () => {
       } as unknown as StellarAuthSequence),
     ).toThrow(/nonce/i);
   });
+
+  it("rejects any field outside the sequence-number allowlist", () => {
+    expect(() =>
+      requireSequenceAuth({
+        publicKey: "GTEST",
+        sequenceNumber: "123456",
+        timestamp: Date.now(),
+      } as unknown as StellarAuthSequence),
+    ).toThrow(/timestamp/i);
+  });
 });
