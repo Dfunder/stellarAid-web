@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
+import { siteRoutes } from "@/config/routes";
 import { ThemeToggle } from "./ThemeToggle";
 
 /**
@@ -26,7 +27,7 @@ export function Header() {
 
         <div className="flex flex-wrap items-center gap-5">
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            {siteConfig.links.navigation.map((link) => (
+            {siteRoutes.map((link) => (
               <li key={link.href}>
                 {link.external ? (
                   <a
