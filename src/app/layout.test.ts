@@ -1,3 +1,5 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("geist/font/sans", () => ({
@@ -7,7 +9,22 @@ vi.mock("geist/font/mono", () => ({
   GeistMono: { variable: "--font-geist-mono" },
 }));
 
-import { metadata } from "./layout";
+vi.mock("../components/Header", () => ({ Header: () => null }));
+vi.mock("../components/Footer", () => ({ Footer: () => null }));
+vi.mock("../components/wallet/WalletProvider", () => ({ WalletProvider: () => null }));
+
+import RootLayout, { metadata } from "./layout";
+
+describe("RootLayout", () => {
+  it("links the skip control to the main landmark", () => {
+    const html = renderToStaticMarkup(createElement(RootLayout, null, "Page content"));
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const skip = doc.querySelector('a[href="#main-content"]');
+    expect(skip?.textContent).toMatch(/skip to content/i);
+    expect(doc.querySelector("main")?.id).toBe("main-content");
+    expect(doc.getElementById("main-content")?.textContent).toContain("Page content");
+  });
+});
 
 function text(value: unknown): string {
   if (typeof value === "string") return value;
