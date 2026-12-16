@@ -31,7 +31,7 @@ export function ConnectWalletButton() {
   const { isSubmitting, submit } = useFormSubmission(0);
   const connecting = isSubmitting || status === "connecting";
   const base =
-    "inline-flex items-center rounded-full bg-foreground px-5 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90 disabled:opacity-60";
+    "inline-flex items-center rounded-full bg-foreground px-5 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground disabled:opacity-60";
 
   const handleConnect = () => {
     void submit(() => connect(requestAddress)).catch(() => undefined);
