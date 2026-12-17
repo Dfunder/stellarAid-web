@@ -3,6 +3,10 @@
 import { useState } from "react";
 import { useFormSubmission } from "../hooks/useFormSubmission";
 import {
+  CONTACT_MESSAGES,
+  CONTACT_MESSAGE_MIN,
+} from "../lib/contact-rules";
+import {
   HONEYPOT_FIELD_NAME,
   isHoneypotFilled,
   isValidEmail,
@@ -35,10 +39,10 @@ export function ContactForm({ onSubmit }: ContactFormProps) {
     event.preventDefault();
     const nextErrors: ContactErrors = {};
     if (!isValidEmail(email)) {
-      nextErrors.email = "Enter a valid email address.";
+      nextErrors.email = CONTACT_MESSAGES.email;
     }
-    if (message.trim().length < 10) {
-      nextErrors.message = "Message must be at least 10 characters.";
+    if (message.trim().length < CONTACT_MESSAGE_MIN) {
+      nextErrors.message = CONTACT_MESSAGES.message;
     }
     setErrors(nextErrors);
     setSubmitted(false);
