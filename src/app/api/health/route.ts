@@ -7,8 +7,9 @@ type DependencyStatus = "up" | "down" | "not-configured";
 async function reachable(url: string | undefined): Promise<DependencyStatus> {
   if (!url) return "not-configured";
   try {
+    // Try GET first (more broadly supported), fall back gracefully
     const res = await fetch(url, {
-      method: "HEAD",
+      method: "GET",
       cache: "no-store",
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });

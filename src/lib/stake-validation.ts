@@ -54,3 +54,6 @@ export function validateAmountAgainstBalance(
 
   return { ok: true, stroops };
 }
+
+// Re-export canonical validation helpers so callers can migrate to the shared module.
+export { validateStakeAmount, validateUnstakeAmount } from "./staking-validation";
