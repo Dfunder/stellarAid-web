@@ -6,9 +6,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   output: "standalone",
   poweredByHeader: false,
-  experimental: {
-    optimizePackageImports: ["@stellar/stellar-sdk"],
-  },
+  experimental: {},
   turbopack: {
     rules: {
       "*.css": {
