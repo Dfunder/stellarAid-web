@@ -4,6 +4,7 @@ import {
   normalizeContactInput,
   validateContactInput,
 } from "../../../lib/contact";
+import { HONEYPOT_FIELD_NAME } from "../../../lib/form-security";
 
 function getClientKey(request: Request) {
   const forwarded = request.headers.get("x-forwarded-for");
@@ -24,11 +25,12 @@ export async function POST(request: Request) {
   }
 
   const payload = body as Record<string, unknown>;
+  const honeypot = payload[HONEYPOT_FIELD_NAME] ?? payload.company;
   const input = normalizeContactInput({
     name: typeof payload.name === "string" ? payload.name : "",
     email: typeof payload.email === "string" ? payload.email : "",
     message: typeof payload.message === "string" ? payload.message : "",
-    company: typeof payload.company === "string" ? payload.company : "",
+    company: typeof honeypot === "string" ? honeypot : "",
   });
 
   if (input.company) {
