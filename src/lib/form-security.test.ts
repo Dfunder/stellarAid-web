@@ -42,3 +42,29 @@ describe("isHoneypotFilled", () => {
     expect(isHoneypotFilled("https://bot.example")).toBe(true);
   });
 });
+
+describe("form-security edge cases", () => {
+  it("rejects emails with empty local/domain parts and double dots", () => {
+    expect(isValidEmail("@example.com")).toBe(false);
+    expect(isValidEmail("a@example..com")).toBe(false);
+    expect(isValidEmail("a@example.")).toBe(false);
+    expect(isValidEmail(`${"a".repeat(65)}@example.com`)).toBe(false);
+  });
+
+  it("treats non-string and blank honeypot values as unfilled", () => {
+    expect(isHoneypotFilled(undefined)).toBe(false);
+    expect(isHoneypotFilled(null)).toBe(false);
+    expect(isHoneypotFilled("   ")).toBe(false);
+    expect(isHoneypotFilled(" bot ")).toBe(true);
+  });
+
+  it("returns an empty string for non-string messages", () => {
+    expect(sanitizeMessage(undefined as unknown as string)).toBe("");
+  });
+
+  it("escapes quotes and angle brackets", () => {
+    expect(sanitizeMessage(`<a href="x">'y'</a>`)).toBe(
+      "&lt;a href=&quot;x&quot;&gt;&#39;y&#39;&lt;/a&gt;",
+    );
+  });
+});
