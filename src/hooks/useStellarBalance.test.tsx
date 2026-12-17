@@ -59,4 +59,33 @@ describe("useStellarBalance", () => {
     expect(result.current.availableBalance).toBeNull();
     expect(result.current.error).toContain("500");
   });
+
+  it("tracks loading and surfaces network errors", async () => {
+    let rejectFetch!: (reason: Error) => void;
+    const fetchFn = vi.fn<typeof fetch>(
+      () =>
+        new Promise<Response>((_resolve, reject) => {
+          rejectFetch = reject;
+        }),
+    );
+    const { result } = renderHook(() => useStellarBalance(ACCOUNT, fetchFn));
+
+    expect(result.current.isLoading).toBe(false);
+
+    let refreshPromise!: Promise<string | null>;
+    act(() => {
+      refreshPromise = result.current.refresh();
+    });
+
+    expect(result.current.isLoading).toBe(true);
+
+    await act(async () => {
+      rejectFetch(new Error("Network error"));
+      await refreshPromise;
+    });
+
+    expect(result.current.availableBalance).toBeNull();
+    expect(result.current.error).toBe("Network error");
+    expect(result.current.isLoading).toBe(false);
+  });
 });
