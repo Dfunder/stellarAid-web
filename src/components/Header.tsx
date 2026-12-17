@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site";
 import { siteRoutes } from "@/config/routes";
@@ -15,6 +16,7 @@ import { ThemeToggle } from "./ThemeToggle";
  */
 export function Header() {
   const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <header className="border-b border-foreground/10 bg-background">
@@ -30,7 +32,21 @@ export function Header() {
           {siteConfig.name}
         </Link>
 
-        <div className="flex flex-wrap items-center gap-5">
+        <button
+          type="button"
+          className="text-sm text-foreground sm:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? "Close menu" : "Menu"}
+        </button>
+
+        <div
+          id="mobile-menu"
+          data-open={menuOpen}
+          className={`${menuOpen ? "flex" : "hidden"} w-full flex-wrap items-center gap-5 sm:flex sm:w-auto`}
+        >
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {siteRoutes.map((link) => (
               <li key={link.href}>

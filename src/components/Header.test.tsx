@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { usePathname } from "next/navigation";
 import { Header } from "./Header";
@@ -46,5 +46,26 @@ describe("Header", () => {
     expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("link", { name: "Home" })).not.toHaveAttribute("aria-current");
     expect(screen.getByRole("link", { name: "GitHub" })).not.toHaveAttribute("aria-current");
+  });
+
+  it("toggles the mobile menu and aria-expanded", () => {
+    render(<Header />);
+
+    const toggle = screen.getByRole("button", { name: "Menu" });
+    const panel = document.getElementById("mobile-menu")!;
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(toggle).toHaveAttribute("aria-controls", "mobile-menu");
+    expect(panel).toHaveClass("hidden");
+
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(toggle).toHaveTextContent("Close menu");
+    expect(panel).toHaveClass("flex");
+    expect(panel).not.toHaveClass("hidden");
+    expect(panel).toContainElement(screen.getByRole("link", { name: "Contact" }));
+
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(panel).toHaveClass("hidden");
   });
 });
