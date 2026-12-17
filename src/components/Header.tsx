@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site";
 import { siteRoutes } from "@/config/routes";
 import { ThemeToggle } from "./ThemeToggle";
@@ -6,11 +9,13 @@ import { ThemeToggle } from "./ThemeToggle";
 /**
  * Application header shell.
  *
- * Server component that renders the brand, the primary navigation from the
- * shared route table, and a slot for the wallet button. Responsive at 320px
- * without horizontal scrolling.
+ * Renders the brand, the primary navigation from the shared route table, and
+ * a slot for the wallet button. Responsive at 320px without horizontal
+ * scrolling.
  */
 export function Header() {
+  const pathname = usePathname();
+
   return (
     <header className="border-b border-foreground/10 bg-background">
       <nav
@@ -42,6 +47,7 @@ export function Header() {
                   <Link
                     href={link.href}
                     className="text-sm text-foreground/70 transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                    aria-current={pathname === link.href ? "page" : undefined}
                   >
                     {link.label}
                   </Link>
