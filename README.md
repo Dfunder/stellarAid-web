@@ -155,3 +155,22 @@ StellarAid is released under the [MIT License](LICENSE), allowing free use, modi
 # Join the StellarAid Journey
 
 Together, we can expand access to transparent, borderless fundraising, empowering communities and creators worldwide.
+
+## Setup
+
+```bash
+git clone https://github.com/Dfunder/stellarAid-web.git
+cd stellarAid-web
+npm ci
+npm run dev
+```
+
+## Scripts
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start dev server |
+| `npm run build` | Type-check and build |
+| `npm run lint` | Run ESLint |
+| `npm test` | Run Vitest suite |
+| `npm run test:coverage` | Run tests with coverage |
