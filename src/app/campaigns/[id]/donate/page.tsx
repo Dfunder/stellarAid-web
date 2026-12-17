@@ -2,6 +2,7 @@
 
 import { use, useState } from "react";
 import { getAssetPrecision } from "@/config/assets";
+import { validateStakeAmount } from "@/lib/staking-validation";
 import { useFormSubmission } from "@/hooks/useFormSubmission";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 
@@ -18,26 +19,30 @@ function validateAmount(
   if (!trimmed) return { ok: false, error: "Amount is required" };
 
   const precision = getAssetPrecision(assetCode);
-  const amountNum = Number(trimmed);
-  if (Number.isNaN(amountNum) || amountNum <= 0) {
-    return { ok: false, error: "Enter a valid positive number" };
+  const validation = validateStakeAmount({
+    amount: trimmed,
+    available: target,
+    precision,
+  });
+
+  if (!validation.ok) {
+    switch (validation.code) {
+      case "PRECISION_EXCEEDED":
+        return {
+          ok: false,
+          error: `Maximum ${precision} decimal places for ${assetCode}`,
+        };
+      case "INSUFFICIENT_BALANCE":
+        return { ok: false, error: "Amount exceeds the campaign target" };
+      case "INVALID_AMOUNT":
+      case "NON_POSITIVE_AMOUNT":
+        return { ok: false, error: "Enter a valid positive number" };
+      default:
+        return { ok: false, error: "Unable to validate amount" };
+    }
   }
 
-  if (amountNum > Number(target)) {
-    return { ok: false, error: "Amount exceeds the campaign target" };
-  }
-
-  const decimals = trimmed.split(".")[1] ?? "";
-  if (decimals.length > precision) {
-    return { ok: false, error: `Maximum ${precision} decimal places for ${assetCode}` };
-  }
-
-  // Normalise to a stroop-safe string with full precision
-  const [whole, fraction = ""] = trimmed.split(".");
-  const paddedFraction = (fraction + "0".repeat(precision)).slice(0, precision);
-  const stroopSafe = `${whole}${paddedFraction}`;
-
-  return { ok: true, stroopSafe };
+  return { ok: true, stroopSafe: validation.stroops.toString() };
 }
 
 export default function DonatePage({ params }: { params: Params }) {
