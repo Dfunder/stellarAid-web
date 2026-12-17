@@ -68,3 +68,8 @@ export default function AboutPage() {
     </main>
   );
 }
+
+export const metadata = {
+  title: "About | StellarAid",
+  description: "Learn about StellarAid, an open-source decentralized crowdfunding platform on the Stellar Network.",
+};
