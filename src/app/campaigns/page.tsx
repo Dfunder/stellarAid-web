@@ -41,3 +41,8 @@ export default async function CampaignsPage({
     </main>
   );
 }
+
+export const metadata = {
+  title: "Campaigns | StellarAid",
+  description: "Browse and support campaigns on StellarAid.",
+};

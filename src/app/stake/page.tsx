@@ -15,3 +15,8 @@ export default function StakePage() {
     </main>
   );
 }
+
+export const metadata = {
+  title: "Staking | StellarAid",
+  description: "Stake or unstake your Stellar assets on StellarAid.",
+};
