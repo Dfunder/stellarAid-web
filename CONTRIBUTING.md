@@ -8,7 +8,7 @@ Thanks for contributing to StellarAid. This guide covers the local setup, the qu
 - npm, included with Node.js
 - Git
 
-The project does not commit a lockfile yet, so use `npm install` for a fresh checkout.
+The project uses `package-lock.json`. Run `npm ci` for a clean, reproducible install.
 
 ## Local setup
 
