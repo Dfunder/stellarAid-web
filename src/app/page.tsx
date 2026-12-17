@@ -62,7 +62,7 @@ export default function Home() {
           </p>
           <a
             href="https://github.com/Dfunder/stellarAid-web#readme"
-            className="inline-flex items-center rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90"
+            className="inline-flex items-center rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
           >
             Read the documentation
           </a>
