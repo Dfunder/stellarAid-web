@@ -54,7 +54,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try{var t=localStorage.getItem("stellaraid:theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch{}',
+              'try{var t=localStorage.getItem("stellaraid:theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch{}',
           }}
         />
       </head>
