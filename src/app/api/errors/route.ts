@@ -44,12 +44,15 @@ export async function POST(request: Request) {
     return badRequest("Missing or invalid error report fields");
   }
 
+  // Sanitize values before logging to prevent log injection
+  const sanitize = (s: string | undefined) =>
+    s?.replace(/[\r\n]/g, " ").replace(/[\x00-\x1f\x7f]/g, "") ?? undefined;
   console.error("[server-error] Application error", {
-    message,
-    stack,
-    componentStack,
-    route,
-    timestamp,
+    message: sanitize(message),
+    stack: sanitize(stack),
+    componentStack: sanitize(componentStack),
+    route: sanitize(route),
+    timestamp: sanitize(timestamp),
   });
 
   return NextResponse.json({ ok: true });
