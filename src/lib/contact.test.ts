@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import {
   checkContactRateLimit,
   isValidEmail,
@@ -54,5 +54,41 @@ describe("contact helpers", () => {
     expect(checkContactRateLimit("ip", 2, 1000, now).allowed).toBe(true);
     expect(checkContactRateLimit("ip", 2, 1000, now).allowed).toBe(false);
     expect(checkContactRateLimit("ip", 2, 1000, now + 1001).allowed).toBe(true);
+  });
+});
+
+describe("contact helpers: edge cases", () => {
+  beforeEach(() => resetContactRateLimitStore());
+
+  it("rejects emails with consecutive dots, missing domain and overlong values", () => {
+    expect(isValidEmail("a..b@example.com")).toBe(false);
+    expect(isValidEmail("user@localhost")).toBe(false);
+    expect(isValidEmail(`${"a".repeat(250)}@example.com`)).toBe(false);
+    expect(isValidEmail("   ")).toBe(false);
+  });
+
+  it("truncates overlong fields when sanitizing and normalizing", () => {
+    expect(sanitizePlainText("x".repeat(50), 10)).toHaveLength(10);
+    const out = normalizeContactInput({
+      name: "n".repeat(500),
+      email: "e".repeat(500),
+      message: "m".repeat(5000),
+    });
+    expect(out.name).toHaveLength(100);
+    expect(out.email).toHaveLength(254);
+    expect(out.message).toHaveLength(2000);
+  });
+
+  it("strips script tags and control characters", () => {
+    expect(sanitizePlainText("hi\u0000 <script>alert(1)</script> there")).toBe("hi alert(1) there");
+  });
+
+  it("tracks rate limits per key and resets with the store", () => {
+    const now = 1_000;
+    expect(checkContactRateLimit("a", 1, 1000, now).allowed).toBe(true);
+    expect(checkContactRateLimit("a", 1, 1000, now).allowed).toBe(false);
+    expect(checkContactRateLimit("b", 1, 1000, now).allowed).toBe(true);
+    resetContactRateLimitStore();
+    expect(checkContactRateLimit("a", 1, 1000, now).allowed).toBe(true);
   });
 });
