@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Section } from "../components/section";
 
 const panels = [
@@ -40,7 +41,7 @@ export default function AdminPage() {
   );
 }
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Admin | StellarAid",
   robots: { index: false, follow: false },
 };

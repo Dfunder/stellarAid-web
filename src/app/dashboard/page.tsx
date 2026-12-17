@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Section } from "../components/section";
 
 export default function DashboardPage() {
@@ -22,7 +23,7 @@ export default function DashboardPage() {
   );
 }
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Dashboard | StellarAid",
   robots: { index: false, follow: false },
 };
