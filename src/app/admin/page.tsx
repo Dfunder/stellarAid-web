@@ -39,3 +39,8 @@ export default function AdminPage() {
     </main>
   );
 }
+
+export const metadata = {
+  title: "Admin | StellarAid",
+  robots: { index: false, follow: false },
+};

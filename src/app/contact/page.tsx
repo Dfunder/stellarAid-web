@@ -11,3 +11,8 @@ export default function ContactPage() {
     </main>
   );
 }
+
+export const metadata = {
+  title: "Contact | StellarAid",
+  description: "Get in touch with the StellarAid team.",
+};

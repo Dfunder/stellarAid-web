@@ -21,3 +21,8 @@ export default function DashboardPage() {
     </main>
   );
 }
+
+export const metadata = {
+  title: "Dashboard | StellarAid",
+  robots: { index: false, follow: false },
+};
