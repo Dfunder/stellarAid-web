@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { getCampaigns } from "@/lib/campaigns";
 import { listCampaigns } from "@/services/campaigns";
 import type { Campaign } from "@/lib/campaigns";
 import { CampaignCard } from "@/components/CampaignCard";
@@ -47,6 +49,40 @@ export default async function CampaignsPage({
           Browse and support campaigns on StellarAid
         </p>
 
+        <form
+          method="get"
+          action="/campaigns"
+          role="search"
+          className="mt-6 flex flex-wrap items-center gap-2"
+        >
+          <label htmlFor="campaign-search" className="sr-only">
+            Search campaigns
+          </label>
+          <input
+            id="campaign-search"
+            name="q"
+            type="search"
+            defaultValue={query}
+            placeholder="Search campaigns"
+            className="w-full max-w-sm rounded-full border border-foreground/20 bg-background px-4 py-2 text-sm text-foreground placeholder:text-foreground/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          />
+          <button
+            type="submit"
+            className="rounded-full bg-foreground px-5 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          >
+            Search
+          </button>
+          {query ? (
+            <Link
+              href="/campaigns"
+              className="rounded-full px-4 py-2 text-sm text-foreground/70 transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+            >
+              Clear
+            </Link>
+          ) : null}
+        </form>
+
+        {campaigns.length === 0 ? (
         {loadError ? (
           <div
             role="alert"
