@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { siteConfig } from "@/config/site";
 import { validateRouteParam } from "@/lib/route-params";
@@ -69,12 +70,12 @@ export default async function CampaignDetailPage({
           title={campaign.title}
           description={`Raised ${formatAssetAmount(campaign.raised, campaign.asset)} of ${formatAssetAmount(campaign.target, campaign.asset)} goal`}
           action={
-            <a
-              href="#donate"
+            <Link
+              href={`/campaigns/${encodeURIComponent(campaign.id)}/donate`}
               className="inline-flex items-center rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90"
             >
               Donate
-            </a>
+            </Link>
           }
         />
 
