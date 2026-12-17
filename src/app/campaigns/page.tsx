@@ -82,7 +82,6 @@ export default async function CampaignsPage({
           ) : null}
         </form>
 
-        {campaigns.length === 0 ? (
         {loadError ? (
           <div
             role="alert"
