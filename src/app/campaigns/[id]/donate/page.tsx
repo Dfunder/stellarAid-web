@@ -1,49 +1,13 @@
 "use client";
 
 import { use, useState } from "react";
-import { getAssetPrecision } from "@/config/assets";
-import { validateStakeAmount } from "@/lib/staking-validation";
+import { validateDonationAmount } from "@/lib/donation-validation";
 import { useFormSubmission } from "@/hooks/useFormSubmission";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 
 type Params = Promise<{ id: string }>;
 
 const ASSETS = ["XLM", "USDC", "NGNT"];
-
-function validateAmount(
-  raw: string,
-  target: string,
-  assetCode: string,
-): { ok: true; stroopSafe: string } | { ok: false; error: string } {
-  const trimmed = raw.trim();
-  if (!trimmed) return { ok: false, error: "Amount is required" };
-
-  const precision = getAssetPrecision(assetCode);
-  const validation = validateStakeAmount({
-    amount: trimmed,
-    available: target,
-    precision,
-  });
-
-  if (!validation.ok) {
-    switch (validation.code) {
-      case "PRECISION_EXCEEDED":
-        return {
-          ok: false,
-          error: `Maximum ${precision} decimal places for ${assetCode}`,
-        };
-      case "INSUFFICIENT_BALANCE":
-        return { ok: false, error: "Amount exceeds the campaign target" };
-      case "INVALID_AMOUNT":
-      case "NON_POSITIVE_AMOUNT":
-        return { ok: false, error: "Enter a valid positive number" };
-      default:
-        return { ok: false, error: "Unable to validate amount" };
-    }
-  }
-
-  return { ok: true, stroopSafe: validation.stroops.toString() };
-}
 
 export default function DonatePage({ params }: { params: Params }) {
   const { id } = use(params);
@@ -65,7 +29,13 @@ export default function DonatePage({ params }: { params: Params }) {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     await submit(() => {
-      setResult(validateAmount(amount, campaign.targetAmount, campaign.assetCode));
+      setResult(
+        validateDonationAmount(
+          amount,
+          campaign.targetAmount,
+          campaign.assetCode,
+        ),
+      );
     });
   }
 
