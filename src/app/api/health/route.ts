@@ -5,8 +5,9 @@ const TIMEOUT_MS = 3000;
 async function reachable(url: string | undefined): Promise<boolean> {
   if (!url) return false;
   try {
+    // Try GET first (more broadly supported), fall back gracefully
     const res = await fetch(url, {
-      method: "HEAD",
+      method: "GET",
       cache: "no-store",
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
