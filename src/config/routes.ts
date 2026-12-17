@@ -7,6 +7,9 @@ export type SiteRoute = {
 export const siteRoutes: SiteRoute[] = [
   { label: "Home", href: "/" },
   { label: "Campaigns", href: "/campaigns" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+  { label: "Stake", href: "/stake" },
   {
     label: "GitHub",
     href: "https://github.com/Dfunder/stellarAid-web",

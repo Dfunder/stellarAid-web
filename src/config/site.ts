@@ -20,7 +20,7 @@ export const siteConfig = {
   tagline: "Blockchain-powered crowdfunding for global impact",
   description:
     "StellarAid is a blockchain-powered crowdfunding platform on Stellar, enabling transparent, verifiable on-chain donations for global impact.",
-  url: "https://stellaraid.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://stellaraid.vercel.app",
   links: {
     navigation: [
       { label: "Home", href: "/" },
