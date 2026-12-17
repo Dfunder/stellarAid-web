@@ -54,12 +54,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try{var t=localStorage.getItem("stellaraid:theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch{}',
+              'try{var t=localStorage.getItem("stellaraid:theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch{}',
           }}
         />
       </head>
       <body className="min-h-full flex flex-col">
-        <WalletProvider>{children}</WalletProvider>
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-foreground focus:px-4 focus:py-2 focus:text-background"
@@ -68,7 +67,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <Header />
         <main id="main-content" className="flex flex-1 flex-col">
-          {children}
+          <WalletProvider>{children}</WalletProvider>
         </main>
         <Footer />
       </body>

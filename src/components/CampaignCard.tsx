@@ -19,7 +19,7 @@ export function CampaignCard({ campaign, className }: CampaignCardProps) {
     >
       <Link
         href={`/campaigns/${campaign.id}`}
-        className="block focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-foreground"
+        className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
       >
         <div className="flex flex-col gap-3 p-6">
           <h3 className="text-lg font-medium">{campaign.title}</h3>

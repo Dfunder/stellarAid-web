@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { getCampaigns } from "@/lib/campaigns";
+import { listCampaigns } from "@/services/campaigns";
+import type { Campaign } from "@/lib/campaigns";
 import { CampaignCard } from "@/components/CampaignCard";
 import { Container } from "@/components/ui/Container";
 
@@ -12,7 +14,32 @@ export default async function CampaignsPage({
 }) {
   const params = await searchParams;
   const query = params.q ?? "";
-  const campaigns = await getCampaigns(query);
+
+  let allCampaigns: Campaign[] = [];
+  let loadError = false;
+
+  try {
+    const response = await listCampaigns();
+    allCampaigns = response.map((campaign) => ({
+      id: campaign.id,
+      title: campaign.title,
+      description: campaign.description,
+      asset: campaign.assetCode,
+      raised: Number(campaign.raisedAmount),
+      target: Number(campaign.targetAmount),
+    }));
+  } catch {
+    loadError = true;
+  }
+
+  const lowerQuery = query.toLowerCase();
+  const campaigns = lowerQuery
+    ? allCampaigns.filter(
+        (campaign) =>
+          campaign.title.toLowerCase().includes(lowerQuery) ||
+          campaign.description.toLowerCase().includes(lowerQuery),
+      )
+    : allCampaigns;
 
   return (
     <main className="flex flex-1 flex-col bg-background text-foreground">
@@ -56,6 +83,18 @@ export default async function CampaignsPage({
         </form>
 
         {campaigns.length === 0 ? (
+        {loadError ? (
+          <div
+            role="alert"
+            className="mt-12 flex flex-col items-center gap-4 rounded-2xl border border-foreground/10 bg-foreground/5 py-16 text-center"
+          >
+            <h2 className="text-xl font-medium">Unable to load campaigns</h2>
+            <p className="max-w-md text-foreground/70">
+              Something went wrong while fetching campaigns. Please try again
+              later.
+            </p>
+          </div>
+        ) : campaigns.length === 0 ? (
           <div className="mt-12 flex flex-col items-center gap-4 rounded-2xl border border-foreground/10 bg-foreground/5 py-16 text-center">
             <h2 className="text-xl font-medium">No campaigns found</h2>
             <p className="max-w-md text-foreground/70">
