@@ -75,6 +75,10 @@
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   }
 
+  #main-content {
+    scroll-margin-top: 5rem;
+  }
+
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
