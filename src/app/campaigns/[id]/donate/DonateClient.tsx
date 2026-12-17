@@ -15,6 +15,13 @@ export function DonateClient({ campaign: source }: { campaign: DonateCampaign })
     title: source.title,
     targetAmount: String(source.target),
     assetCode: source.asset,
+export function DonateClient({ id }: { id: string }) {
+  // Placeholder campaign data until the backend is available
+  const campaign = {
+    id,
+    title: `Campaign ${id}`,
+    targetAmount: "10000",
+    assetCode: "XLM",
   };
 
   const [amount, setAmount] = useState("");

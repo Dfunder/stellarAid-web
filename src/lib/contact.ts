@@ -1,3 +1,12 @@
+import {
+  CONTACT_EMAIL_MAX,
+  CONTACT_MESSAGES,
+  CONTACT_MESSAGE_MAX,
+  CONTACT_MESSAGE_MIN,
+  CONTACT_NAME_MAX,
+  CONTACT_NAME_MIN,
+} from "./contact-rules";
+
 export type ContactInput = {
   name: string;
   email: string;
@@ -27,29 +36,29 @@ export function sanitizePlainText(value: string, maxLength = 2000) {
 
 export function isValidEmail(value: string) {
   const email = value.trim();
-  if (email.length === 0 || email.length > 254) return false;
+  if (email.length === 0 || email.length > CONTACT_EMAIL_MAX) return false;
   if (email.includes("..")) return false;
   return EMAIL_PATTERN.test(email);
 }
 
 export function validateContactInput(input: ContactInput): ContactErrors {
   const errors: ContactErrors = {};
-  const name = sanitizePlainText(input.name, 100);
+  const name = sanitizePlainText(input.name, CONTACT_NAME_MAX);
   const email = input.email.trim();
-  const message = sanitizePlainText(input.message, 2000);
+  const message = sanitizePlainText(input.message, CONTACT_MESSAGE_MAX);
 
-  if (name.length < 2) errors.name = "Name must be at least 2 characters.";
-  if (!isValidEmail(email)) errors.email = "Enter a valid email address.";
-  if (message.length < 10) errors.message = "Message must be at least 10 characters.";
+  if (name.length < CONTACT_NAME_MIN) errors.name = CONTACT_MESSAGES.name;
+  if (!isValidEmail(email)) errors.email = CONTACT_MESSAGES.email;
+  if (message.length < CONTACT_MESSAGE_MIN) errors.message = CONTACT_MESSAGES.message;
 
   return errors;
 }
 
 export function normalizeContactInput(input: ContactInput): ContactInput {
   return {
-    name: sanitizePlainText(input.name, 100),
-    email: input.email.trim().slice(0, 254),
-    message: sanitizePlainText(input.message, 2000),
+    name: sanitizePlainText(input.name, CONTACT_NAME_MAX),
+    email: input.email.trim().slice(0, CONTACT_EMAIL_MAX),
+    message: sanitizePlainText(input.message, CONTACT_MESSAGE_MAX),
     company: sanitizePlainText(input.company ?? "", 100),
   };
 }
