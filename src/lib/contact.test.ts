@@ -90,5 +90,14 @@ describe("contact helpers: edge cases", () => {
     expect(checkContactRateLimit("b", 1, 1000, now).allowed).toBe(true);
     resetContactRateLimitStore();
     expect(checkContactRateLimit("a", 1, 1000, now).allowed).toBe(true);
+describe("client/server rule consistency", () => {
+  it("server validation uses the shared messages", async () => {
+    const { CONTACT_MESSAGES } = await import("./contact-rules");
+    const { validateContactInput } = await import("./contact");
+    expect(validateContactInput({ name: "A", email: "bad", message: "short" })).toEqual({
+      name: CONTACT_MESSAGES.name,
+      email: CONTACT_MESSAGES.email,
+      message: CONTACT_MESSAGES.message,
+    });
   });
 });
