@@ -32,6 +32,7 @@ export function ContactForm({ onSubmit }: ContactFormProps) {
   const [message, setMessage] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<ContactErrors>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const { isSubmitting, submit } = useFormSubmission();
 
@@ -45,21 +46,26 @@ export function ContactForm({ onSubmit }: ContactFormProps) {
       nextErrors.message = CONTACT_MESSAGES.message;
     }
     setErrors(nextErrors);
+    setSubmitError(null);
     setSubmitted(false);
     if (Object.keys(nextErrors).length > 0) return;
 
-    await submit(async () => {
-      if (!isHoneypotFilled(honeypot)) {
-        await onSubmit?.({
-          email: email.trim(),
-          message: sanitizeMessage(message),
-        });
-      }
-      setSubmitted(true);
-      setEmail("");
-      setMessage("");
-      setHoneypot("");
-    });
+    try {
+      await submit(async () => {
+        if (!isHoneypotFilled(honeypot)) {
+          await onSubmit?.({
+            email: email.trim(),
+            message: sanitizeMessage(message),
+          });
+        }
+        setSubmitted(true);
+        setEmail("");
+        setMessage("");
+        setHoneypot("");
+      });
+    } catch {
+      setSubmitError("We could not send your message. Please try again.");
+    }
   }
 
   return (
@@ -73,7 +79,13 @@ export function ContactForm({ onSubmit }: ContactFormProps) {
           name="email"
           type="email"
           value={email}
-          onChange={(event) => setEmail(event.target.value)}
+          onChange={(event) => {
+            const next = event.target.value;
+            setEmail(next);
+            if (isValidEmail(next)) {
+              setErrors((current) => ({ ...current, email: undefined }));
+            }
+          }}
           aria-invalid={errors.email ? true : undefined}
           aria-describedby={errors.email ? "contact-email-error" : undefined}
           className="rounded border px-3 py-2"
@@ -98,7 +110,13 @@ export function ContactForm({ onSubmit }: ContactFormProps) {
           name="message"
           rows={6}
           value={message}
-          onChange={(event) => setMessage(event.target.value)}
+          onChange={(event) => {
+            const next = event.target.value;
+            setMessage(next);
+            if (next.trim().length >= CONTACT_MESSAGE_MIN) {
+              setErrors((current) => ({ ...current, message: undefined }));
+            }
+          }}
           aria-invalid={errors.message ? true : undefined}
           aria-describedby={errors.message ? "contact-message-error" : undefined}
           className="rounded border px-3 py-2"
@@ -135,6 +153,12 @@ export function ContactForm({ onSubmit }: ContactFormProps) {
       >
         {isSubmitting ? "Sending..." : "Send message"}
       </button>
+
+      {submitError ? (
+        <p role="alert" className="text-sm text-red-600">
+          {submitError}
+        </p>
+      ) : null}
 
       {submitted ? (
         <p role="status" className="text-sm text-foreground/80">
