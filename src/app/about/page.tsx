@@ -7,6 +7,7 @@ const repositories = [
     href: "https://github.com/Dfunder/stellarAid-web",
     description:
       "Frontend DApp (Next.js + Stellar SDK): wallet connection, campaign discovery and donation dashboard, creator dashboard and admin UI.",
+  },"Frontend DApp (Next.js + Stellar SDK): wallet connection, campaign discovery and donation dashboard, creator dashboard and admin UI.",
   },
 ];
 
