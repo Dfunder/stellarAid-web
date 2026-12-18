@@ -100,7 +100,7 @@ The platform supports multi-asset contributions, verifiable donation trails, aut
 ```bash
 git clone https://github.com/Dfunder/stellarAid-web.git
 cd stellarAid-web
-npm install
+npm ci
 npm run dev
 ```
 
@@ -119,7 +119,9 @@ Run `npm run lint`, `npm test` and `npm run build` before opening a pull request
 ## Setup
 
 ```bash
-npm install
+git clone https://github.com/Dfunder/stellarAid-web.git
+cd stellarAid-web
+npm ci
 npm run dev
 ```
 
@@ -135,6 +137,8 @@ npm run dev
 | `npm test` | Run the Vitest suite once |
 | `npm run test:watch` | Run Vitest in watch mode |
 | `npm run test:coverage` | Run Vitest with coverage reporting |
+| `npm run analyze` | Builds the application with bundle analysis enabled |
+| `npm run check:bundle` | Checks production bundle size against configured limits |
 
 # Contributing
 
@@ -146,7 +150,7 @@ StellarAid is fully open-source and welcomes contributions from:
 - Designers and documentation writers
 - Community moderators
 
-See CONTRIBUTING.md for contribution workflow, code style, and development setup. Report security vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution workflow, code style, and development setup. Report security vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
 # License
 
@@ -156,21 +160,3 @@ StellarAid is released under the [MIT License](LICENSE), allowing free use, modi
 
 Together, we can expand access to transparent, borderless fundraising, empowering communities and creators worldwide.
 
-## Setup
-
-```bash
-git clone https://github.com/Dfunder/stellarAid-web.git
-cd stellarAid-web
-npm ci
-npm run dev
-```
-
-## Scripts
-
-| Command | Purpose |
-|---|---|
-| `npm run dev` | Start dev server |
-| `npm run build` | Type-check and build |
-| `npm run lint` | Run ESLint |
-| `npm test` | Run Vitest suite |
-| `npm run test:coverage` | Run tests with coverage |
