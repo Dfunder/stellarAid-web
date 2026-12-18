@@ -10,6 +10,8 @@ export type CampaignDraft = {
 
 export type CampaignErrors = Partial<Record<keyof CampaignDraft, string>>;
 
+export const CAMPAIGN_DESCRIPTION_MAX = 2000;
+
 export const emptyDraft: CampaignDraft = {
   title: "",
   description: "",
@@ -27,8 +29,9 @@ export function validateCampaign(
   if (title.length < 3 || title.length > 100) {
     errors.title = "Title must be 3 to 100 characters.";
   }
-  if (draft.description.trim().length < 20) {
-    errors.description = "Description must be at least 20 characters.";
+  const descriptionLength = draft.description.trim().length;
+  if (descriptionLength < 20 || descriptionLength > CAMPAIGN_DESCRIPTION_MAX) {
+    errors.description = `Description must be 20 to ${CAMPAIGN_DESCRIPTION_MAX} characters.`;
   }
   if (!(draft.asset in assetPrecision)) {
     errors.asset = "Choose a supported asset.";
@@ -47,4 +50,11 @@ export function validateCampaign(
     }
   }
   return errors;
+}
+
+/** Keeps malformed amount input from reaching a progress bar (#1325). */
+export function clampCampaignAmount(value: number, max = 100): number {
+  const safeValue = Number.isFinite(value) ? value : 0;
+  const safeMax = Number.isFinite(max) && max > 0 ? max : 1;
+  return Math.max(0, Math.min(safeValue, safeMax));
 }
