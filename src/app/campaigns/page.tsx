@@ -1,11 +1,22 @@
 import Link from "next/link";
-import { getCampaigns } from "@/lib/campaigns";
 import { listCampaigns } from "@/services/campaigns";
-import type { Campaign } from "@/lib/campaigns";
+import type { Campaign } from "@/types/api";
 import { CampaignCard } from "@/components/CampaignCard";
 import { Container } from "@/components/ui/Container";
 
 type SearchParams = { q?: string; page?: string };
+
+/** Convert to the card's numeric model only at the render boundary. */
+function toCardCampaign(campaign: Campaign) {
+  return {
+    id: campaign.id,
+    title: campaign.title,
+    description: campaign.description,
+    asset: campaign.assetCode,
+    raised: Number(campaign.raisedAmount),
+    target: Number(campaign.targetAmount),
+  };
+}
 
 export default async function CampaignsPage({
   searchParams,
@@ -19,15 +30,8 @@ export default async function CampaignsPage({
   let loadError = false;
 
   try {
-    const response = await listCampaigns();
-    allCampaigns = response.map((campaign) => ({
-      id: campaign.id,
-      title: campaign.title,
-      description: campaign.description,
-      asset: campaign.assetCode,
-      raised: Number(campaign.raisedAmount),
-      target: Number(campaign.targetAmount),
-    }));
+    // The service already returns the string-based Campaign model (#1339).
+    allCampaigns = await listCampaigns();
   } catch {
     loadError = true;
   }
@@ -105,7 +109,7 @@ export default async function CampaignsPage({
         ) : (
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {campaigns.map((campaign) => (
-              <CampaignCard key={campaign.id} campaign={campaign} />
+              <CampaignCard key={campaign.id} campaign={toCardCampaign(campaign)} />
             ))}
           </div>
         )}
