@@ -6,7 +6,6 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   output: "standalone",
   poweredByHeader: false,
-  experimental: {},
   turbopack: {
     rules: {
       "*.css": {
