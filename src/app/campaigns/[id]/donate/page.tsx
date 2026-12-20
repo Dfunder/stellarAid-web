@@ -4,7 +4,6 @@ import { validateRouteParam } from "@/lib/route-params";
 import { DonateClient } from "./DonateClient";
 
 import type { Metadata } from "next";
-import { DonateClient } from "./DonateClient";
 
 export const metadata: Metadata = {
   title: "Donate",
@@ -24,5 +23,4 @@ export default async function DonatePage({
   if (!campaign) notFound();
 
   return <DonateClient campaign={campaign} />;
-  return <DonateClient id={id} />;
 }

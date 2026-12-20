@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/config/site";
+import { THEME_COLORS } from "@/config/theme";
 
 export const alt = `${siteConfig.name} - ${siteConfig.tagline}`;
 export const size = { width: 1200, height: 630 };
@@ -16,8 +17,8 @@ export default function OpengraphImage() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#0a0a0a",
-          color: "#ededed",
+          backgroundColor: THEME_COLORS.surfaceDark,
+          color: THEME_COLORS.textDark,
           fontSize: 48,
           fontFamily: "sans-serif",
           padding: 80,

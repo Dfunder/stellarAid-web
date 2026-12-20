@@ -40,9 +40,12 @@ describe.each(routes)("$name route", ({ handler }) => {
     }
   });
 
-  it("returns 200 and the validated ID for a safe ID", async () => {
-    const response = await callRoute(handler, "artist-42");
-    expect(response.status).toBe(200);
-    await expect(response.json()).resolves.toMatchObject({ id: "artist-42" });
-  });
+  it.each(["artist-42", "clean-water--2026"])(
+    "returns 200 and the validated ID for a safe ID %s",
+    async (id) => {
+      const response = await callRoute(handler, id);
+      expect(response.status).toBe(200);
+      await expect(response.json()).resolves.toMatchObject({ id });
+    },
+  );
 });
