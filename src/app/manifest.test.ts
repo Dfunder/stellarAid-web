@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { siteConfig } from "@/config/site";
+import { THEME_COLORS } from "@/config/theme";
 import manifest from "./manifest";
 
 describe("manifest", () => {
@@ -10,8 +11,8 @@ describe("manifest", () => {
       description: siteConfig.description,
       start_url: "/",
       display: "standalone",
-      background_color: "#ffffff",
-      theme_color: "#0a0a0a",
+      background_color: THEME_COLORS.surfaceLight,
+      theme_color: THEME_COLORS.surfaceDark,
       icons: [
         { src: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
         { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "maskable" },

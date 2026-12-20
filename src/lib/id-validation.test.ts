@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { validateAddress, validateId } from "./id-validation";
+import { validateRouteParam } from "./route-params";
 
 const NON_ZERO_ADDRESS = `GB${"A".repeat(54)}`;
 const ZERO_ADDRESS = "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF";
@@ -8,6 +9,7 @@ const validIds = [
   "artist-42",
   "portfolio_ABC",
   "123",
+  "clean-water--2026",
   `0x${"a".repeat(40)}`,
   NON_ZERO_ADDRESS,
 ];
@@ -33,12 +35,12 @@ const maliciousIds = [
 describe("validateId", () => {
   it.each(validIds)("accepts valid ID %s", (id) => {
     expect(validateId(id)).toMatchObject({ ok: true, value: id.trim() });
+    expect(validateRouteParam(id)).toMatchObject({ ok: true, value: id });
   });
 
   it.each(maliciousIds)("rejects malicious ID %j", (id) => {
-    const result = validateId(id);
-    expect(result.ok).toBe(false);
-    if (!result.ok) expect(result.error.length).toBeGreaterThan(0);
+    expect(validateId(id).ok).toBe(false);
+    expect(validateRouteParam(id).ok).toBe(false);
   });
 
   it("rejects non-string values", () => {

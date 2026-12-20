@@ -1,5 +1,10 @@
 const BASE32_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 const STELLAR_ADDRESS = /^[GC][A-Z2-7]{55}$/;
+const HEX_ADDRESS = /^0x[0-9a-fA-F]{40}$/;
+
+export function isHexAddress(value: unknown): boolean {
+  return typeof value === "string" && HEX_ADDRESS.test(value);
+}
 
 export function isStellarAddress(value: unknown): boolean {
   return typeof value === "string" && STELLAR_ADDRESS.test(value.trim());
