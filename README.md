@@ -106,7 +106,7 @@ npm run dev
 
 Open `http://localhost:3000` to view the app.
 
-Copy `.env.example` to `.env.local` if you need local environment values. See [docs/configuration.md](docs/configuration.md) for which values are safe for the browser bundle and which must stay server-only.
+Copy `.env.example` to `.env.local` if you need local environment values. Set `NEXT_PUBLIC_SITE_URL` to your deployment URL for canonical metadata and `robots.txt`, and note that `/api/health` probes `NEXT_PUBLIC_API_BASE_URL` and `NEXT_PUBLIC_SOROBAN_RPC_URL` whenever they are configured (returning `503` if an upstream is unreachable). See [docs/configuration.md](docs/configuration.md) for which values are safe for the browser bundle and which must stay server-only.
 
 ### Local quality gate
 
@@ -146,7 +146,11 @@ StellarAid is fully open-source and welcomes contributions from:
 - Designers and documentation writers
 - Community moderators
 
-See CONTRIBUTING.md for contribution workflow, code style, and development setup. Report security vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+See CONTRIBUTING.md for contribution workflow, code style, and development setup.
+
+# Security
+
+Please do not report security vulnerabilities in public issues, pull requests, or discussions. Report them privately as described in [SECURITY.md](SECURITY.md).
 
 # License
 

@@ -1,3 +1,6 @@
+import { NextResponse } from "next/server";
+import type { ApiCampaign } from "@/types/api";
+
 // Caching model for campaign data:
 // - campaign list: revalidated every 5 minutes, tagged so mutations can invalidate it
 // - balances / wallet-scoped data: dynamic, never cached (no-store)
@@ -79,4 +82,54 @@ export async function getCampaigns(query?: string): Promise<Campaign[]> {
       c.title.toLowerCase().includes(lower) ||
       c.description.toLowerCase().includes(lower),
   );
+}
+
+/** Convert a local fallback campaign into the backend wire format (`ApiCampaign`). */
+export function toApiCampaign(campaign: Campaign): ApiCampaign {
+  return {
+    id: campaign.id,
+    title: campaign.title,
+    description: campaign.description,
+    creator: "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF",
+    target_amount: String(campaign.target),
+    raised_amount: String(campaign.raised),
+    asset_code: campaign.asset,
+    asset_issuer: null,
+    status: "active",
+    created_at: "2026-01-01T00:00:00.000Z",
+    updated_at: "2026-01-01T00:00:00.000Z",
+  };
+}
+
+const UPSTREAM_TIMEOUT_MS = 3000;
+
+/**
+ * Proxy a campaign API GET request to `API_URL` when configured, returning
+ * `null` when `API_URL` is unset so callers can serve local fallback data.
+ */
+export async function proxyCampaignApi(
+  upstreamPath: string,
+  requestPath: string,
+): Promise<NextResponse | null> {
+  const base = process.env.API_URL?.trim().replace(/\/+$/, "");
+  if (!base) return null;
+
+  try {
+    const upstream = await fetch(`${base}${upstreamPath}`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+    });
+    if (!upstream.ok) {
+      return NextResponse.json(
+        { error: "Upstream campaign service error", path: requestPath },
+        { status: upstream.status },
+      );
+    }
+    return NextResponse.json(await upstream.json());
+  } catch {
+    return NextResponse.json(
+      { error: "Campaign backend unreachable", path: requestPath },
+      { status: 502 },
+    );
+  }
 }
