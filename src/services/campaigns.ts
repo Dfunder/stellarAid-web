@@ -10,8 +10,10 @@ import { validateRouteParam } from "../lib/route-params";
  *
  * Uses a `fetch`-compatible function so it can be called from a server
  * component or from React Query without a hard dependency on either.
- * The base URL is read from the `NEXT_PUBLIC_API_BASE_URL` environment
- * variable and defaults to localhost for development.
+ * The base URL is read from `NEXT_PUBLIC_API_BASE_URL` (defaulting to
+ * `http://localhost:3001`), which may point to an external backend or to
+ * this app's own `/api/campaigns` and `/api/campaigns/[id]` route handlers
+ * (which proxy to `API_URL` when configured or serve local fallback data).
  */
 
 const API_BASE_URL =
