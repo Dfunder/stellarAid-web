@@ -37,6 +37,7 @@ export function ProgressBar({
         aria-valuenow={clampedValue}
         aria-valuemin={0}
         aria-valuemax={clampedMax}
+        aria-valuetext={`${percent}%`}
         className={cn("w-full overflow-hidden rounded-full bg-foreground/10", sizeClasses[size])}
       >
         <div
